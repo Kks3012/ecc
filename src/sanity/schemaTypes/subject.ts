@@ -24,5 +24,34 @@ export const subject = defineType({
       type: 'array',
       of: [{ type: 'block' }],
     }),
+    defineField({
+      name: 'credits',
+      title: 'Кількість кредитів ECTS',
+      type: 'number',
+    }),
+    defineField({
+      name: 'lecturer',
+      title: 'Викладач',
+      type: 'string',
+    }),
+    defineField({
+      name: 'controlType',
+      title: 'Форма контролю',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Залік', value: 'залік' },
+          { title: 'Іспит', value: 'іспит' },
+        ],
+      },
+    }),
+    defineField({
+      name: 'syllabus',
+      title: 'Силабус (PDF)',
+      type: 'file',
+      options: {
+        accept: '.pdf',
+      },
+    }),
   ],
 });
